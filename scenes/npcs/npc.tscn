@@ -1,0 +1,45 @@
+[gd_scene load_steps=3 format=3 uid="uid://npc_scene"]
+
+[ext_resource type="Script" path="res://scripts/npcs/npc.gd" id="1_npc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(24, 10)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_interact"]
+radius = 30.0
+
+[node name="NPC" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 5
+script = ExtResource("1_npc")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2, 2)
+modulate = Color(0.9, 0.85, 0.8, 1)
+texture_filter = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 14)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="InteractionArea" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+shape = SubResource("CircleShape2D_interact")
+
+[node name="NameLabel" type="Label" parent="."]
+offset_left = -50.0
+offset_top = -40.0
+offset_right = 50.0
+offset_bottom = -20.0
+theme_override_font_sizes/font_size = 12
+text = "NPC Name"
+horizontal_alignment = 1
+
+[node name="MoodIndicator" type="Sprite2D" parent="."]
+position = Vector2(0, -50)
+scale = Vector2(0.5, 0.5)

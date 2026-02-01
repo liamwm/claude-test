@@ -1,0 +1,71 @@
+[gd_scene load_steps=2 format=3 uid="uid://dialogue_scene"]
+
+[ext_resource type="Script" path="res://scripts/ui/dialogue_box.gd" id="1_dialogue"]
+
+[node name="DialogueBox" type="CanvasLayer"]
+script = ExtResource("1_dialogue")
+
+[node name="DialoguePanel" type="Panel" parent="."]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -400.0
+offset_top = -250.0
+offset_right = 400.0
+offset_bottom = -20.0
+size_flags_horizontal = 4
+
+[node name="Portrait" type="TextureRect" parent="DialoguePanel"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 140.0
+offset_bottom = 140.0
+
+[node name="PortraitFrame" type="ColorRect" parent="DialoguePanel/Portrait"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.3, 0.3, 0.35, 1)
+
+[node name="NameLabel" type="Label" parent="DialoguePanel"]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 20.0
+offset_right = 760.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 20
+text = "Character Name"
+
+[node name="DialogueText" type="RichTextLabel" parent="DialoguePanel"]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 55.0
+offset_right = 780.0
+offset_bottom = 140.0
+bbcode_enabled = true
+text = "This is where the dialogue text will appear. It can be quite long and will wrap to multiple lines as needed."
+fit_content = true
+
+[node name="OptionsContainer" type="VBoxContainer" parent="DialoguePanel"]
+visible = false
+layout_mode = 0
+offset_left = 20.0
+offset_top = 150.0
+offset_right = 780.0
+offset_bottom = 220.0
+theme_override_constants/separation = 5
+
+[node name="ContinueIndicator" type="Label" parent="DialoguePanel"]
+visible = false
+layout_mode = 0
+offset_left = 720.0
+offset_top = 190.0
+offset_right = 780.0
+offset_bottom = 220.0
+text = ">>>"
+horizontal_alignment = 2

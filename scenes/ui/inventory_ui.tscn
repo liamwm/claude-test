@@ -1,0 +1,103 @@
+[gd_scene load_steps=2 format=3 uid="uid://inventory_scene"]
+
+[ext_resource type="Script" path="res://scripts/ui/inventory_ui.gd" id="1_inventory"]
+
+[node name="InventoryUI" type="CanvasLayer"]
+script = ExtResource("1_inventory")
+
+[node name="InventoryPanel" type="Panel" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -300.0
+offset_right = 400.0
+offset_bottom = 300.0
+
+[node name="Title" type="Label" parent="InventoryPanel"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 15.0
+offset_right = 200.0
+offset_bottom = 45.0
+theme_override_font_sizes/font_size = 24
+text = "Inventory"
+
+[node name="MoneyLabel" type="Label" parent="InventoryPanel"]
+layout_mode = 0
+offset_left = 600.0
+offset_top = 15.0
+offset_right = 780.0
+offset_bottom = 45.0
+theme_override_font_sizes/font_size = 20
+text = "$1,000"
+horizontal_alignment = 2
+
+[node name="CloseButton" type="Button" parent="InventoryPanel"]
+layout_mode = 0
+offset_left = 750.0
+offset_top = 10.0
+offset_right = 790.0
+offset_bottom = 40.0
+text = "X"
+
+[node name="ItemsGrid" type="GridContainer" parent="InventoryPanel"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 60.0
+offset_right = 500.0
+offset_bottom = 450.0
+columns = 5
+
+[node name="ItemInfoPanel" type="Panel" parent="InventoryPanel"]
+visible = false
+layout_mode = 0
+offset_left = 510.0
+offset_top = 60.0
+offset_right = 780.0
+offset_bottom = 450.0
+
+[node name="ItemName" type="Label" parent="InventoryPanel/ItemInfoPanel"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 260.0
+offset_bottom = 40.0
+theme_override_font_sizes/font_size = 18
+text = "Item Name"
+
+[node name="ItemDescription" type="Label" parent="InventoryPanel/ItemInfoPanel"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 50.0
+offset_right = 260.0
+offset_bottom = 200.0
+text = "Item description goes here. It can be multiple lines."
+autowrap_mode = 2
+
+[node name="ItemValue" type="Label" parent="InventoryPanel/ItemInfoPanel"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 210.0
+offset_right = 260.0
+offset_bottom = 240.0
+text = "Value: $0"
+
+[node name="UseButton" type="Button" parent="InventoryPanel/ItemInfoPanel"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 300.0
+offset_right = 130.0
+offset_bottom = 340.0
+text = "Use"
+
+[node name="DropButton" type="Button" parent="InventoryPanel/ItemInfoPanel"]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 300.0
+offset_right = 260.0
+offset_bottom = 340.0
+text = "Drop"
